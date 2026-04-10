@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="movies">
+        <div class="container">
+        <a href="index.html"><button>Úvodní strana</button></a>
+        <select name="movies" id="movie-filter">
+            <option value="" disabled selected>Vyberte možnost</option>
+            <option value="girl">Girl</option>
+            <option value="boy">Boy</option>
+            <option value="avengers">Avengers</option>
+            <option value="horor">Horor</option>           
+        </select>
+        </div>
+        <div id="movie-results" class="posters-wrapper"></div>
+    </main>
+    
+    <script src="script.js" defer></script>
+</body>
+</html>
