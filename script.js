@@ -35,8 +35,6 @@ if (password && confirmPassword) {
     confirmPassword.classList.add(stateClass);
   };
 
-  
-
   password.addEventListener("input", validatePasswords);
   confirmPassword.addEventListener("input", validatePasswords);
 }
@@ -46,6 +44,8 @@ if (password && confirmPassword) {
 const movieFilter = document.getElementById("movie-filter");
 const movieResults = document.getElementById("movie-results");
 
+if (movieFilter && movieResults) { // kontrola existence elementů 
+  
 // Funkce pro stažení a vykreslení dat
 async function loadMovies() {
   const query = movieFilter.value; // Získá slovo z roletky
@@ -58,6 +58,7 @@ async function loadMovies() {
     displayMovies(data); // 
   } catch (error) {
     console.error("Chyba při načítání dat:", error);
+    movieResults.innerHTML = "<p class='error'>Filmy se nepodařilo načíst. Zkuste to prosím znovu.</p>";
   }
 }
 
@@ -65,19 +66,17 @@ async function loadMovies() {
 function displayMovies(movies) {
   movieResults.innerHTML = ""; // Vyčistí staré výsledky
 
-  movies.forEach((item) => {
-    // mán film obrázek?
-    if (item.show.image) {
-      const movieCard = `
-                <div class="movie-card">
-                    <img src="${item.show.image.medium}" class="poster" alt="${item.show.name}">
-                </div>
-            `;
-      movieResults.innerHTML += movieCard;
+  const cards = movies
+    .filter((item) => item.show.image)
+    .map((item) => `
+      <div class="movie-card">
+        <img src="${item.show.image.medium}" class="poster" alt="${item.show.name}">
+      </div>`)
+    .join("");
+
+    movieResults.innerHTML = cards;
     }
-  });
-}
 
 // spustí vyhledávání při změně roletky
 movieFilter.addEventListener("change", loadMovies);
-
+}
