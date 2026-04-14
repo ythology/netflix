@@ -3,11 +3,7 @@ const scrollBtn = document.querySelector(".scroll-to-top");
 
 if (scrollBtn) {
   window.addEventListener("scroll", () => {
-    if (window.scrollY > 200) {
-      scrollBtn.style.display = "block";
-    } else {
-      scrollBtn.style.display = "none";
-    }
+    scrollBtn.classList.toggle("is-visible", window.scrollY > 200);
   });
 
   scrollBtn.addEventListener("click", () => {
