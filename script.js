@@ -23,20 +23,19 @@ if (password && confirmPassword) {
     const passValue = password.value;
     const confirmValue = confirmPassword.value;
 
+    password.classList.remove("is-valid", "is-invalid");
+    confirmPassword.classList.remove("is-valid", "is-invalid");
+
     if (passValue === "" && confirmValue === "") {
-      password.style.borderColor = "white";
-      confirmPassword.style.borderColor = "white";
       return;
     }
 
-    const matchColor = "#2ecc71";
-    const mismatchColor = "rgb(214, 28, 28)";
-
-    const finalColor = passValue === confirmValue ? matchColor : mismatchColor;
-
-    password.style.borderColor = finalColor;
-    confirmPassword.style.borderColor = finalColor;
+    const stateClass = passValue === confirmValue ? "is-valid" : "is-invalid";
+    password.classList.add(stateClass);
+    confirmPassword.classList.add(stateClass);
   };
+
+  
 
   password.addEventListener("input", validatePasswords);
   confirmPassword.addEventListener("input", validatePasswords);
